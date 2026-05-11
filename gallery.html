@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин электроники — Галерея</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-icons">
+            <a href="contacts.html" class="icon-link" title="Контакты">
+                <i class="fas fa-user"></i>
+            </a>
+            <a href="index.html" class="icon-link spiin" title="На главную">
+                <i class="fas fa-home"></i>
+            </a>
+        </div>
+        <h1>Галерея новинок</h1>
+    </header>
+    
+    <nav>
+        <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+        <a href="index.html#products"><i class="fas fa-shopping-bag"></i> Все товары</a>
+        <a href="index.html#smartphones"><i class="fas fa-mobile-alt"></i> Смартфоны</a>
+        <a href="index.html#laptops"><i class="fas fa-laptop"></i> Ноутбуки и ПК</a>
+        <a href="index.html#home-tech"><i class="fas fa-home"></i> Техника для дома</a>
+        <a href="index.html#Hut-ros"><i class="fa-solid fa-percent"></i> Хиты и распродажи</a>
+        <a href="gallery.html" style="background-color: #ffd700; color: #000; border-radius: 5px;"><i class="fas fa-images"></i> Галерея</a>
+        <a href="contacts.html"><i class="fas fa-phone-alt"></i> Контакты</a>
+    </nav>
+    
+    <div class="container">
+        <section class="Lider_bord">
+            <h2><i class="fas fa-camera-retro"></i> Галерея новинок</h2>
+            <p>Нажмите на любую картинку, чтобы увеличить её. Используйте клавиши ← → для переключения между изображениями.</p>
+        </section>
+        
+        <section>
+            <h2 style="color: #84299b;"><i class="fas fa-images"></i> Наши товары в деталях</h2>
+            <div class="gallery-grid">
+                <img src="laptop.jpg" alt="Ноутбук" class="gallery-img">
+                <img src="phone.jpg" alt="Смартфон" class="gallery-img">
+                <img src="headphones.png" alt="Наушники" class="gallery-img">
+                <img src="console.jpg" alt="Игровая консоль" class="gallery-img">
+                <img src="tablet.jpeg" alt="Планшет" class="gallery-img">
+                <img src="watch.jpg" alt="Часы" class="gallery-img">
+            </div>
+        </section>
+        
+        <section>
+            <h2 style="color: #84299b;"><i class="fas fa-info-circle"></i> Как пользоваться галереей</h2>
+            <div style="color: white; line-height: 2;">
+                <p>🖱️ <strong>Клик мыши</strong> — откройте изображение на весь экран</p>
+                <p>⌨️ <strong>Esc</strong> — закройте увеличенное изображение</p>
+                <p>⌨️ <strong>← →</strong> — переключайтесь между картинками</p>
+                <p>🖱️ <strong>Клик по фону</strong> — также закроет картинку</p>
+                <p>⌨️ <strong>Tab + Enter</strong> — управление с клавиатуры</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-images"></i> Галерея обновляется каждую неделю</p>
+    </footer>
+    
+    <script src="lightbox.js"></script>
+</body>
+</html>
