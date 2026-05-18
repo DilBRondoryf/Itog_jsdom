@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', () => {
     const lightbox = document.createElement('div');
     lightbox.className = 'lightbox';
     lightbox.innerHTML = `
@@ -8,77 +8,43 @@ document.addEventListener('DOMContentLoaded', function() {
     `;
     document.body.appendChild(lightbox);
 
-    const lightboxImg = lightbox.querySelector('img');
-    const lightboxCaption = lightbox.querySelector('.lightbox-caption');
-    
-    const galleryImages = Array.from(document.querySelectorAll('.gallery-img'));
-    let currentImageIndex = 0;
+    const img = lightbox.querySelector('img');
+    const caption = lightbox.querySelector('.lightbox-caption');
+    const gallery = Array.from(document.querySelectorAll('.gallery-img'));
+    let currentIndex = 0;
 
-    function openLightbox(imgSrc, imgAlt, index) {
-        lightboxImg.src = imgSrc;
-        lightboxCaption.textContent = imgAlt;
+    const open = (src, alt, index) => {
+        img.src = src;
+        caption.textContent = alt;
         lightbox.classList.add('active');
-        currentImageIndex = index;
-    }
+        currentIndex = index;
+    };
+    const close = () => lightbox.classList.remove('active');
 
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        setTimeout(() => {
-            lightboxImg.src = '';
-        }, 300);
-    }
+    const next = () => {
+        currentIndex = (currentIndex + 1) % gallery.length;
+        const nextImg = gallery[currentIndex];
+        img.src = nextImg.src;
+        caption.textContent = nextImg.alt;
+    };
+    const prev = () => {
+        currentIndex = (currentIndex - 1 + gallery.length) % gallery.length;
+        const prevImg = gallery[currentIndex];
+        img.src = prevImg.src;
+        caption.textContent = prevImg.alt;
+    };
 
-    function showNextImage() {
-        currentImageIndex++;
-        if (currentImageIndex >= galleryImages.length) {
-            currentImageIndex = 0;
-        }
-        const nextImg = galleryImages[currentImageIndex];
-        lightboxImg.src = nextImg.src;
-        lightboxCaption.textContent = nextImg.alt;
-    }
-
-    function showPrevImage() {
-        currentImageIndex--;
-        if (currentImageIndex < 0) {
-            currentImageIndex = galleryImages.length - 1;
-        }
-        const prevImg = galleryImages[currentImageIndex];
-        lightboxImg.src = prevImg.src;
-        lightboxCaption.textContent = prevImg.alt;
-    }
-    
-    galleryImages.forEach((img, index) => {
-        img.addEventListener('click', function() {
-            openLightbox(this.src, this.alt, index);
-        });
-        
-        img.setAttribute('tabindex', '0');
-        img.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openLightbox(this.src, this.alt, index);
-            }
-        });
+    gallery.forEach((item, i) => {
+        item.onclick = () => open(item.src, item.alt, i);
     });
 
-    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', function(e) {
-        if (e.target === lightbox) closeLightbox();
-    });
+    lightbox.querySelector('.lightbox-close').onclick = close;
+    lightbox.onclick = (e) => e.target === lightbox && close();
 
-    document.addEventListener('keydown', function(e) {
-        if (lightbox.classList.contains('active')) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            } else if (e.key === 'ArrowRight') {
-                e.preventDefault();
-                showNextImage();
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                showPrevImage();
-            }
-        }
-    });
-
+    document.onkeydown = (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') next();
+        if (e.key === 'ArrowLeft') prev();
+    };
 });
